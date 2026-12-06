@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% load seo_tags %}
+{% block meta_description %}Answers to common questions about Code Secure Academy cohorts, tracks, pricing, schedule and enrollment.{% endblock %}
+{% block jsonld %}{% faq_jsonld faqs %}{% endblock %}
 {% block title %}FAQ · Code Secure Academy{% endblock %}
 {% block content %}
 <section class="hero">

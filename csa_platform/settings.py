@@ -224,6 +224,8 @@ PAYOUT_HOLD_HOURS = config("PAYOUT_HOLD_HOURS", default=48, cast=int)
 
 INSTAGRAM_URL = config("INSTAGRAM_URL", default="https://instagram.com/codesecureacademy")
 FACEBOOK_URL = config("FACEBOOK_URL", default="https://facebook.com/codesecureacademy")
+X_URL = config("X_URL", default="")
+WHATSAPP_CHANNEL_URL = config("WHATSAPP_CHANNEL_URL", default="")
 WHATSAPP_CONTACT_NUMBER = config("WHATSAPP_CONTACT_NUMBER", default="2340000000000")
 
 if not DEBUG:

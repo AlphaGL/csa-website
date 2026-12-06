@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
-{% load cohort_extras %}
+{% load cohort_extras seo_tags %}
+{% block meta_description %}{{ track.tagline|default:track.description|striptags|truncatewords:30 }}{% endblock %}
+{% block jsonld %}{% course_jsonld track %}{% endblock %}
 {% block title %}{{ track.name }} · Code Secure Academy{% endblock %}
 {% block og_title %}{{ track.name }} · Code Secure Academy{% endblock %}
 {% block og_description %}{{ track.tagline|default:track.description|truncatewords:20 }}{% endblock %}
