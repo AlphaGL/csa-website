@@ -124,3 +124,24 @@ def course_jsonld(context, track):
             },
         }
     return _render(course)
+
+
+@register.simple_tag(takes_context=True)
+def blogposting_jsonld(context, post):
+    request = context["request"]
+    origin = _origin(request)
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.excerpt,
+        "datePublished": post.published_at.isoformat(),
+        "dateModified": post.updated_at.isoformat(),
+        "mainEntityOfPage": origin + post.get_absolute_url(),
+        "author": {"@type": "Person", "name": post.author_name},
+        "publisher": {"@id": f"{origin}/#organization"},
+        "articleSection": post.get_category_display(),
+    }
+    if post.display_cover_image:
+        data["image"] = post.display_cover_image
+    return _render(data)

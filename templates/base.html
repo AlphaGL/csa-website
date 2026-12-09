@@ -96,6 +96,7 @@ window.addEventListener("pagereveal", function (event) {
       <a href="{% url 'courses:course_list' %}">Courses</a>
       <a href="{% url 'lessons:lessons_home' %}">Learn Free</a>
       <a href="{% url 'marketplace:listing_list' %}">Marketplace</a>
+      <a href="{% url 'blog:post_list' %}">Blog</a>
       <a href="{% url 'faq' %}">FAQ</a>
       <a href="{% url 'about' %}">About</a>
       {% if user.is_authenticated %}
@@ -131,11 +132,18 @@ window.addEventListener("pagereveal", function (event) {
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <span class="brand-word"><span class="brand-code">Code</span> Secure Academy</span>
-      <p>Practical, cohort-based tech training, built in Nigeria, for Nigeria.</p>
-      <div class="footer-social">
+  <div class="container">
+    <div class="footer-cta">
+      <h2>Your tech career starts with the next cohort.</h2>
+      <p>Practical, cohort-based training in Frontend, Backend, Cybersecurity and Graphic Design. Pick a track and secure your seat.</p>
+      <a href="{% url 'cohorts:track_list' %}" class="btn btn-primary">View tracks and enroll</a>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-word"><span class="brand-code">Code</span> Secure Academy</span>
+        <p>Practical, cohort-based tech training, built in Nigeria, for Nigeria.</p>
+        <div class="footer-social">
         <a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">
           <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2.2.27 3 .58a6 6 0 0 1 2.2 1.4 6 6 0 0 1 1.4 2.2c.3.8.5 1.8.6 3 .1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2.2-.6 3a6 6 0 0 1-1.4 2.2 6 6 0 0 1-2.2 1.4c-.8.3-1.8.5-3 .6-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2.2-.3-3-.6a6 6 0 0 1-2.2-1.4 6 6 0 0 1-1.4-2.2c-.3-.8-.5-1.8-.6-3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2.2.6-3a6 6 0 0 1 1.4-2.2A6 6 0 0 1 6.5 .5c.8-.3 1.8-.5 3-.6C10.8.2 11.2.2 12 .2zm0 1.8c-3.1 0-3.5 0-4.7.07-1 .05-1.6.22-2 .37a3.8 3.8 0 0 0-1.4.9 3.8 3.8 0 0 0-.9 1.4c-.15.4-.32 1-.37 2C2.5 8.5 2.5 8.9 2.5 12s0 3.5.07 4.7c.05 1 .22 1.6.37 2a3.8 3.8 0 0 0 .9 1.4 3.8 3.8 0 0 0 1.4.9c.4.15 1 .32 2 .37 1.2.07 1.6.07 4.7.07s3.5 0 4.7-.07c1-.05 1.6-.22 2-.37a3.8 3.8 0 0 0 1.4-.9 3.8 3.8 0 0 0 .9-1.4c.15-.4.32-1 .37-2 .07-1.2.07-1.6.07-4.7s0-3.5-.07-4.7c-.05-1-.22-1.6-.37-2a3.8 3.8 0 0 0-.9-1.4 3.8 3.8 0 0 0-1.4-.9c-.4-.15-1-.32-2-.37C15.5 2 15.1 2 12 2zm0 4.9a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2zm0 1.8a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.3-2.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
         </a>
@@ -143,33 +151,44 @@ window.addEventListener("pagereveal", function (event) {
           <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.26-1.6 1.63-1.6H17V3.5c-.3-.04-1.3-.13-2.5-.13-2.5 0-4.2 1.5-4.2 4.3v2.6H7.5v3.3h2.8V22h3.2z"/></svg>
         </a>
       </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <a href="{% url 'cohorts:track_list' %}">Tracks</a>
+        <a href="{% url 'courses:course_list' %}">Courses</a>
+        <a href="{% url 'tutorials:category_list' %}">Free Tutorials</a>
+        <a href="{% url 'lessons:lessons_home' %}">Learn Free</a>
+        <a href="{% url 'marketplace:listing_list' %}">Marketplace</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <a href="{% url 'blog:post_list' %}">Blog</a>
+        <a href="{% url 'faq' %}">FAQ</a>
+        <a href="{% url 'blog:feed' %}">RSS feed</a>
+        <a href="{% url 'django.contrib.sitemaps.views.sitemap' %}">Sitemap</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="https://wa.me/{{ WHATSAPP_CONTACT_NUMBER }}" target="_blank" rel="noopener">WhatsApp</a>
+        {% if X_URL %}<a href="{{ X_URL }}" target="_blank" rel="noopener">X (Twitter)</a>{% endif %}
+      </div>
+
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+        <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+        <a href="{% url 'cookie_policy' %}">Cookie Policy</a>
+        <a href="#" onclick="window.csaConsent && window.csaConsent.openPreferences(); return false;">Cookie preferences</a>
+      </div>
     </div>
 
-    <div class="footer-links">
-      <h4>Explore</h4>
-      <a href="{% url 'cohorts:track_list' %}">Tracks</a>
-      <a href="{% url 'tutorials:category_list' %}">Free Tutorials</a>
-      <a href="{% url 'courses:course_list' %}">Courses</a>
-      <a href="{% url 'lessons:lessons_home' %}">Learn Free</a>
-      <a href="{% url 'marketplace:listing_list' %}">Marketplace</a>
-      <a href="{% url 'faq' %}">FAQ</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Company</h4>
-      <a href="{% url 'about' %}">About</a>
-      <a href="{% url 'contact' %}">Contact</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Legal</h4>
-      <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
-      <a href="{% url 'terms_of_service' %}">Terms of Service</a>
-      <a href="{% url 'cookie_policy' %}">Cookie Policy</a>
-      <a href="#" onclick="window.csaConsent && window.csaConsent.openPreferences(); return false;">Manage cookie preferences</a>
-    </div>
+    <p class="footer-copy">&copy; {% now "Y" %} Code Secure Academy. All rights reserved.</p>
   </div>
-  <p class="footer-copy">&copy; {% now "Y" %} Code Secure Academy. All rights reserved.</p>
 </footer>
 
 <a class="whatsapp-fab" href="https://wa.me/{{ WHATSAPP_CONTACT_NUMBER }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
