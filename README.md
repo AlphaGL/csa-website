@@ -136,3 +136,7 @@ The "tutors upload an intro-only preview, buyers get the full course link
 after payment" flow is **not** built here — it was raised mid-scoping as
 outside the agreed ₦75,000 and needs its own quote. The marketplace
 `Listing` model is generic enough to support it later without a rework.
+
+## Blog and press
+
+Posts and press mentions are managed in the Django admin under **Blog**. Post bodies use a small plain-text syntax (`## Heading`, `- bullet`, `> quote`, `**bold**`, `[text](url)`); see `apps/blog/rendering.py`.
