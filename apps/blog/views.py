@@ -3,7 +3,7 @@ from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
-from .models import Post
+from .models import Post, PressMention
 
 PAGE_SIZE = 9
 
@@ -49,3 +49,8 @@ def post_detail(request, slug):
         extra = Post.objects.filter(is_published=True).exclude(pk=post.pk).exclude(pk__in=[p.pk for p in related])
         related = list(related) + list(extra[: 3 - len(related)])
     return render(request, "blog/post_detail.html", {"post": post, "related": related})
+
+
+def press_list(request):
+    mentions = PressMention.objects.filter(is_published=True)
+    return render(request, "blog/press_list.html", {"mentions": mentions})

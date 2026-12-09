@@ -923,3 +923,6 @@ form p { margin-bottom: var(--space-2); }
 .legal-doc table { width: 100%; border-collapse: collapse; margin-bottom: var(--space-2); font-size: 0.9rem; }
 .legal-doc th, .legal-doc td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--glass-border); color: var(--text-secondary); vertical-align: top; }
 .legal-doc th { color: var(--text-primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.press-item { display: block; padding: var(--space-3); margin-bottom: var(--space-2); color: inherit; }
+.press-item h3 { font-size: 1.2rem; }

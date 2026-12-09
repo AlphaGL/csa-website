@@ -36,3 +36,7 @@ class BlogTests(TestCase):
             self.assertContains(r, "On this page")
             self.assertContains(r, "footer-grid")
             self.assertNotContains(r, "Template notice")
+
+    def test_press_page(self):
+        r = self.client.get("/press/", secure=True)
+        self.assertContains(r, "IssueWire")

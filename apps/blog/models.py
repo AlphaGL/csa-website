@@ -65,3 +65,29 @@ class Post(models.Model):
     @property
     def read_minutes(self):
         return max(1, math.ceil(len(self.body.split()) / 200))
+
+
+class PressMention(models.Model):
+    """A place where Code Secure Academy has been featured or announced."""
+
+    class Kind(models.TextChoices):
+        PRESS_RELEASE = "press_release", "Press release"
+        ARTICLE = "article", "Article"
+        FEATURE = "feature", "Feature"
+        INTERVIEW = "interview", "Interview"
+        PODCAST = "podcast", "Podcast"
+
+    outlet = models.CharField(max_length=100, help_text="Where it appeared, e.g. IssueWire.")
+    title = models.CharField(max_length=250)
+    url = models.URLField()
+    kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.ARTICLE)
+    summary = models.CharField(max_length=300, blank=True, help_text="One or two positive, accurate sentences.")
+    published_on = models.DateField()
+    is_published = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["-published_on"]
+        verbose_name = "press mention"
+
+    def __str__(self):
+        return f"{self.outlet}: {self.title}"

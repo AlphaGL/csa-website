@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Post
+from .models import Post, PressMention
 
 
 @admin.register(Post)
@@ -25,3 +25,10 @@ class PostAdmin(admin.ModelAdmin):
     @admin.action(description="Unpublish selected posts (back to draft)")
     def unpublish(self, request, queryset):
         queryset.update(is_published=False)
+
+
+@admin.register(PressMention)
+class PressMentionAdmin(admin.ModelAdmin):
+    list_display = ("outlet", "title", "kind", "published_on", "is_published")
+    list_filter = ("kind", "is_published")
+    search_fields = ("outlet", "title", "summary")
